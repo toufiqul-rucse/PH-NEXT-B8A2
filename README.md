@@ -2,7 +2,9 @@
 
 A community events and ticket booking API built with Express 5, strict TypeScript and PostgreSQL. Organizers manage their events. Anyone can search the catalog. Signed-in users can reserve tickets and cancel their own reservations.
 
-[GitHub repository](https://github.com/toufiqul-rucse/PH-NEXT-B8A2) | Live API pending deployment | Interview video pending recording
+[GitHub repository](https://github.com/toufiqul-rucse/PH-NEXT-B8A2) | [Render deployment](https://eventhive-api-3p69.onrender.com/) | [Live event list](https://eventhive-api-3p69.onrender.com/api/v1/events)
+
+The interview video was not submitted.
 
 ## Local setup
 
@@ -99,4 +101,4 @@ Business errors omit the errors array. 400 covers invalid requests, insufficient
 
 Each feature under `src/modules` connects routes to controllers and services. Controllers validate input with Zod. Services use parameterized SQL through pg.Pool. Inventory changes lock the event row inside a transaction. PostgreSQL calculates totals using decimal arithmetic and triggers refresh updated_at.
 
-To deploy, create a Neon database and copy its TLS connection string. Connect the GitHub repository to Render as a Blueprint using [render.yaml](render.yaml). Supply DATABASE_URL privately. Render generates JWT_SECRET and supplies PORT. The start command initializes the schema before launching Express. Verify GET /api/v1/events publicly, then add the service URL and your public interview link above.
+To deploy, create a Neon database and copy its TLS connection string. Connect the GitHub repository to Render as a Blueprint using [render.yaml](render.yaml). Supply DATABASE_URL privately. Render generates JWT_SECRET and supplies PORT. The start command initializes the schema before launching Express. Verify the deployment by sending `GET /api/v1/events`. An empty database returns HTTP 200 with an empty `data` array.
