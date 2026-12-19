@@ -4,16 +4,14 @@ import { AppError } from "../utils/http";
 export const handleError: ErrorRequestHandler = (error, req, res, next) => {
   if (res.headersSent) return next(error);
   if (error instanceof ZodError) {
-    res
-      .status(400)
-      .json({
-        success: false,
-        message: "Validation Error",
-        errors: error.issues.map((i) => ({
-          field: i.path.join(".") || "body",
-          message: i.message,
-        })),
-      });
+    res.status(400).json({
+      success: false,
+      message: "Validation Error",
+      errors: error.issues.map((i) => ({
+        field: i.path.join(".") || "body",
+        message: i.message,
+      })),
+    });
     return;
   }
   const failure =

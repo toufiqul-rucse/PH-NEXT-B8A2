@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import * as service from "./event.service";
 import { z } from "zod";
-import { success, positive, resourceId } from "../../utils/http";
+import { success, resourceId } from "../../utils/http";
 import { eventInput, changes } from "./event.schema";
 export const create: RequestHandler = async (req, res) =>
   success(
