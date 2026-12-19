@@ -46,4 +46,12 @@ CREATE OR REPLACE TRIGGER touch BEFORE UPDATE ON events
  FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
 CREATE OR REPLACE TRIGGER touch BEFORE UPDATE ON bookings
  FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+-- A direct cascade must never erase a confirmed reservation.
+CREATE OR REPLACE FUNCTION protect_confirmed() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ RAISE EXCEPTION 'Cannot remove confirmed bookings' USING ERRCODE = '23514';
+END;
+$$;
+CREATE OR REPLACE TRIGGER guard_confirmed BEFORE DELETE ON bookings
+ FOR EACH ROW WHEN (OLD.status = 'confirmed') EXECUTE FUNCTION protect_confirmed();
 COMMIT;
